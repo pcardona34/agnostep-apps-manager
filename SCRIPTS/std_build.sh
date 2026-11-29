@@ -76,8 +76,8 @@ make clean &>/dev/null
 
 printf "Updating services...\n"	
 make_services
-ok "Done
-	
+ok "Done"
+
 if [ "$CHECK" == "YES" ];then
 	check ${APPNAME}
 fi
