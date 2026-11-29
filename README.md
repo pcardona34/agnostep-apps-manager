@@ -62,3 +62,10 @@ export SPLASH=NO && bash ./agnostep.sh
 4. Run Agnostep Apps Manager and choose `test` category, then your app...
 
 When you are satisfied, remove the `build` folder and copy this new App folder to its category target (NOT  in `agnostep-apps-manager`, but in the target module fork, outside this repo) and submit a PR.
+
+## Could I use Updater to update modules?
+
+**No**. [Updater](../../../Updater) relies only on System Packages. On an Agnostep Desktop, NEVER use System Packages tools to install any GNUstep related library, framework or application. Use instead Agnostep Apps Manager.
+
+> [!TIP] agnostep-apps-manager auto-update its modules at every startup: so you get everytime latest avaible GNUstep applications lists.
+> Also, as installation relies on updated git repositories, you also get the most recent released code (i.e. main or master branch) of each application.

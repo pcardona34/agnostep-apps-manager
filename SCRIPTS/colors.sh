@@ -1,8 +1,8 @@
 #!/bin/bash
 
 ####################################################
-### A G N o S t e p  -  Desktop - by Patrick Cardona
-### pcardona34 @ Github
+### (c) 2026 - AGNoStep  -  Applications Manager
+### Author: Patrick Cardona
 ###
 ### Thanks for the GNUstep Developers Community
 ### This is Free and Open Source software.
@@ -15,13 +15,60 @@
 ################################
 
 COLORS="YES"
+if [ -z "$LOG" ];then
+	. log.sh || . SCRIPTS/log.sh
+fi
+
+##########################
+### titulo (yellow bold)
+### you must set before:
+#### STR: the string to show
+#### LOG: the log path
+function titulo
+{
+clear
+TITLE="=== $STR ==="
+yellowb=`tput bold setaf 3`
+reset=`tput sgr 0`
+echo -e "\n${yellowb} $TITLE ${reset}\n"
+echo $TITLE >> $LOG
+sleep 2
+}
+
+##########################
+### subtitulo (bold)
+### you must set before:
+#### STR: the string to show
+#### LOG: the log path
+function subtitulo
+{
+TITLE="*** $STR ***"
+bold=`tput bold`
+reset=`tput sgr 0`
+echo -e "\n${bold} $TITLE ${reset}\n"
+echo $TITLE >> $LOG
+}
+
+#########################
 
 ###########################
 ### Title (yellow-orange)
 ### $1: title text
+### compatibility with old scripts
 function title()
 {
-printf "\n \033[22;33m=== $1 ===\033[0m \n\n"
+STR="$1"
+titulo
+}
+
+###########################
+### SubTitle
+### $1: subtitle text
+### compatibility with old scripts
+function subtitle()
+{
+STR="$1"
+subtitulo
 }
 
 ##########################
@@ -62,18 +109,25 @@ printf "\n\t ${1} \n\n"
 
 
 ###########################
-### ok (green)
+### ok (green with point and return)
 function ok
 {
-printf "\033[22;32m${1}\033[0m.\n"
+printf "\033[22;32m${1}\033[0m.\n\n"
 }
 
 
 ###########################
-### green (just green)
+### module "enabled"
 function enabled
 {
 printf "Module ${1} is \033[22;32menabled\033[0m.\n"
+}
+
+###########################
+### just green
+function green
+{
+printf "\033[22;32m${1}\033[0m"
 }
 
 
@@ -82,46 +136,31 @@ printf "Module ${1} is \033[22;32menabled\033[0m.\n"
 
 function testing()
 {
-title "Mon Titre"
+STR="My Title"
+titulo
+	
+STR="My subTitle"
+subtitulo
+
+info "This is an info."
 alert "This is an alert!"
 warning "This is a warning!"
-info "This is an info."
-printf "This is "
-ok "good"
+
+printf "This is "; green "good"; printf ".\n"
+enabled "test"
+ok "Done"
+
+sleep 5
+	
+### Compat
+title "Another title"
+
+subtitle "And its subtitle"
+		
 }
 
-##########################
-### titulo (yellow bold)
-### you must set before:
-#### STR: the string to show
-#### LOG: the log path
-function titulo
-{
-clear
-TITLE="=== $STR ==="
-yellowb=`tput bold setaf 3`
-reset=`tput sgr 0`
-echo -e "\n${yellowb} $TITLE ${reset}\n"
-echo $TITLE >> $LOG
-sleep 3
-}
-
-##########################
-### subtitulo (bold)
-### you must set before:
-#### STR: the string to show
-#### LOG: the log path
-function subtitulo
-{
-TITLE="*** $STR ***"
-bold=`tput bold`
-reset=`tput sgr 0`
-echo -e "\n${bold} $TITLE ${reset}\n"
-echo $TITLE >> $LOG
-}
-
-#########################
-
-#testing
+#############################################
+### Uncomment below to test colors functions
+# testing
 
 
