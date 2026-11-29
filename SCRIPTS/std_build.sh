@@ -1,10 +1,10 @@
 #!/bin/bash
 
 ####################################################
-### A G N o S t e p  -  Desktop - by Patrick Cardona
-### pcardona34 @ Github
+### AGNoStep  -  agnostep-apps-manager
+### (c) 2026 Patrick Cardona
 ###
-### Thanks for the GNUstep Developers Community
+### Thanks for the GNUstep Developers Community.
 ### This is Free and Open Source software.
 ### Read License in the root directory.
 ####################################################
@@ -71,8 +71,13 @@ fi
 sudo chown -fR $USER:$USER . &>/dev/null
 make clean &>/dev/null
 
-cd $_PWD
+### Updating services
+### This is namely needed for Launcher
 
+printf "Updating services...\n"	
+make_services
+ok "Done
+	
 if [ "$CHECK" == "YES" ];then
 	check ${APPNAME}
 fi
@@ -235,36 +240,6 @@ check_THEME ${APPNAME}
 
 }
 
-######################################################
-### Install forked apps
-######################################################
 
-function install_forked
-{
-FORKED="$1"
-FORKS=RESOURCES/FORKS
-if [ -n "$1" ];then
-       cd ${FORKS}/${FORKED} || exit 1
-       ./install.sh
-        cd $_PWD
-fi
-}
 
-######################################################
-### Install native agnostep apps
-######################################################
-
-function install_native
-{
-NATIVE="$1"
-APPS=RESOURCES/APPS
-export DEBUG="no" # set to 'no' for a less verbose output, otherwise 'yes'
-
-if [ -n "$1" ];then
-    cd ${APPS}/${NATIVE} || exit 1
-    ./install.sh
-fi
-}
-
-#sudo LD_LIBRARY_PATH="$LD_LIBRARY_PATH" PATH="$PATH" -E make messages=yes ${INSTALL_ARGS} install
 
