@@ -57,7 +57,7 @@ stop
 
 sleep 2
 clear
-STR="Building and installing ${APP}"
+STR="Building and installing ${APPNAME}"
 subtitulo
 
 pushd . >/dev/null

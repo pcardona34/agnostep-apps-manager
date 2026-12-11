@@ -59,7 +59,7 @@ function clone
 function getSubversion
 {
     if [ -d ${REPO} ];then
-        pushd . /dev/null
+        pushd . >/dev/null
         cd ${REPO} && svn update
         popd >/dev/null
     else
