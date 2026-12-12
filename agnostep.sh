@@ -100,6 +100,7 @@ if [ $? -eq 0 ];then
     REP=$(cat $FICHTEMP)
     echo "You chose $REP"
     app_menu_header "$REP"
+    
     list_apps "$REP"
     app_menu_foot
     . $APPMENU || exit 1
@@ -108,7 +109,7 @@ if [ $? -eq 0 ];then
         APP=$(cat $FICHTEMP)
         echo "You chose $APP"
         pushd . >/dev/null
-        cd MODULES/${REP}/${APP} ||exit 1
+        cd MODULES/${REP}/${APP} || exit 1
         . APPINFO.ini
         dialog --sleep 5 --backtitle "${APPNAME}" --title "About" --infobox \
            "${LONG}" 12 60
@@ -118,6 +119,49 @@ if [ $? -eq 0 ];then
             if [ "${APPNAME}" == "Template" ];then
                 alert "This is not a true App. Abandon."
                 exit 1
+            fi
+            if [ "${APPNAME}" == "ALL" ];then
+                info "This is a special case: all the apps will be installed for that category..."
+                sleep 3
+                cd ..
+                for APP in $(ls)
+                do
+                	if [ -d ${APP} ];then
+                		
+                		case "${APP}" in
+                			"Template") continue;;
+                			"ALL") continue;;
+                			*) echo "$APP"
+                			pushd . >/dev/null
+                			cd ${APP}
+							. APPINFO.ini
+							echo "Installation will start soon..."
+            				pushd . >/dev/null
+            				if [ ! -d build ];then
+                				mkdir build && cd build
+            				else
+                				cd build || exit 1
+            				fi
+            				printf "Fetching...\n"
+            				case "$FETCHER" in
+                				"git") clone;;
+                				"svn") getSubversion;;
+                				"fetch") fetch "$URL";;
+            				esac
+            				ok "Done"
+            				popd >/dev/null
+            				if [ -f install.sh ];then
+                				. ./install.sh
+                				popd >/dev/null
+            				else
+                				alert "No builtin install Script."
+                				exit 1
+            				fi;;
+                		esac
+                		
+                	fi
+                done
+                exit 0
             fi
             echo "Installation will start soon..."
             pushd . >/dev/null
@@ -139,6 +183,7 @@ if [ $? -eq 0 ];then
                 . ./install.sh
             else
                 alert "No builtin install Script."
+                exit 1
             fi
             popd >/dev/null
 
