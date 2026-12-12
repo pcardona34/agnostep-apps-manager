@@ -10,3 +10,6 @@
 [submodule "MODULES/gnustep-utilities"]
 	path = MODULES/gnustep-utilities
 	url = https://github.com/pcardona34/gnustep-utilities
+[submodule "MODULES/gnustep-extra-apps"]
+	path = MODULES/gnustep-extra-apps
+	url = https://github.com/pcardona34/gnustep-extra-apps

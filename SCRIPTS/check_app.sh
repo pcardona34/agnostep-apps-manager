@@ -160,6 +160,27 @@ fi
 cd $__PWD
 }
 
+#####################################
+### Case of NetClasses
+function check_netclasses()
+{
+### VARS ENV
+__PWD=`pwd`
+ISSUES="https://github.com/pcardona34/agnostep-desktop/issues"
+
+LOCAL_LIB=$(gnustep-config --variable=GNUSTEP_LOCAL_LIBRARIES)
+LIBNET="libNetClasses.so"
+
+if [ -f "${LOCAL_LIB}/${LIBNET}" ];then
+	info "The lib NetClasses was found: ok."
+else
+	alert "ERROR! The lib NetClasses was not found.\nPlease, report this issue at:\n${ISSUES}"
+	exit 1
+fi
+
+cd $__PWD
+}
+
 #########################################
 ### Check if the THEME is ok
 ### $1: the name of the installed THEME.
