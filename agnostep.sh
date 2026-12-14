@@ -116,7 +116,7 @@ if [ $? -eq 0 ];then
         dialog --backtitle "${APPNAME}" --title "Installation" \
             --yesno "Do you confirm the installation of ${APPNAME}?" 12 60
         if [ $? -eq 0 ];then
-            if [ "${APPNAME}" == "Template" ];then
+            if [ "${APPNAME:0:8}" == "Template" ];then
                 alert "This is not a true App. Abandon."
                 exit 1
             fi
@@ -175,6 +175,7 @@ if [ $? -eq 0 ];then
                 "git") clone;;
                 "svn") getSubversion;;
                 "fetch") fetch "$URL";;
+                "none") echo -e "Already provided.\n";;
             esac
             ok "Done"
             popd >/dev/null

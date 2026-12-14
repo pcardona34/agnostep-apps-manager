@@ -1,0 +1,1 @@
+Copy here the wrapper bundle 'MyApp.app' mutatis mutandis.
