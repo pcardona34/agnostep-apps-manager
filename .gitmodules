@@ -13,3 +13,6 @@
 [submodule "MODULES/gnustep-extra-apps"]
 	path = MODULES/gnustep-extra-apps
 	url = https://github.com/pcardona34/gnustep-extra-apps
+[submodule "MODULES/agnostep-wrappers"]
+	path = MODULES/agnostep-wrappers
+	url = https://github.com/pcardona34/agnostep-wrappers
